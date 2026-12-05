@@ -1,0 +1,23 @@
+name: Nutrition ETL tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python generate_data.py
+      - run: git diff --exit-code -- data
+      - run: python -m unittest discover -s tests -v
+      - run: python pipeline.py --foods data/foods.csv --intakes data/intakes.csv --out reports
+      - run: |
+          for file in daily_totals.csv food_groups.csv rejects.csv summary.json; do
+            diff "docs/$file" "reports/$file" || exit 1
+          done
