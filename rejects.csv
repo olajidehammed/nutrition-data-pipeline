@@ -1,0 +1,6 @@
+row,reason
+1801,unknown_food
+1802,invalid_amount
+1803,unsupported_unit
+1804,invalid_date
+1805,duplicate_record

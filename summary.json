@@ -1,0 +1,18 @@
+{
+  "input_rows": 1805,
+  "accepted_rows": 1800,
+  "rejected_rows": 5,
+  "food_count": 10,
+  "person_days": 300,
+  "reject_reasons": {
+    "duplicate_record": 1,
+    "invalid_amount": 1,
+    "invalid_date": 1,
+    "unknown_food": 1,
+    "unsupported_unit": 1
+  },
+  "input_sha256": {
+    "foods": "e26910a42b28d85ec7e2062484d4dcc7dd85614824dd1a096b664df87f73e875",
+    "intakes": "e7f6e5eb52b98148277ecb6196162053406495293aaf109296a3519158f06951"
+  }
+}
